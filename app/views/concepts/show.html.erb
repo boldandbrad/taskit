@@ -1,3 +1,8 @@
 <h1>Concept: <%= @concept.name %></h1>
 
+<div>
+  <%= link_to "Edit", edit_concept_path %>
+  <%= button_to "Delete", concept_path, method: :delete %>
+</div>
+
 <p>Boosts: <%= @concept.boosts %></p>

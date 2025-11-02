@@ -21,6 +21,29 @@ class ConceptsController < ApplicationController
     end
   end
 
+  def edit
+    @concept = Concept.find(params[:id])
+  end
+
+  def update
+    @concept = Concept.find(params[:id])
+
+    if @concept.update(concept_params)
+      flash[:notice] = "Concept updated successfully!"
+      redirect_to concept_path(@concept)
+    else
+      render :edit, status: :unprocessable_entity
+    end
+  end
+
+  def destroy
+    @concept = Concept.find(params[:id])
+
+    @concept.destroy
+    flash[:notice] = "Concept deleted."
+    redirect_to concepts_path
+  end
+
   private
 
   def concept_params

@@ -1,10 +1,12 @@
 <h1>Concepts</h1>
 
+<%= button_to "New Concept", new_concept_path, method: :get %>
+
 <div id="concepts">
   <ul>
     <% @concepts.each do |concept| %>
       <li>
-        <%= concept.name %>, boosts: <%= concept.boosts %>
+        <%= link_to concept.name, concept_path(concept) %>, boosts: <%= concept.boosts %>
       </li>
     <% end %>
   </ul>
