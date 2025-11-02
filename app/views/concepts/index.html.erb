@@ -1,0 +1,11 @@
+<h1>Concepts</h1>
+
+<div id="concepts">
+  <ul>
+    <% @concepts.each do |concept| %>
+      <li>
+        <%= concept.name %>, boosts: <%= concept.boosts %>
+      </li>
+    <% end %>
+  </ul>
+</div>
